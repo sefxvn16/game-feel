@@ -29,7 +29,7 @@ Phần lớn số của CCGS nằm trong ngoặc vuông ở template, nghĩa là
 
 ## Quy tắc trước khi bắt đầu
 
-1. **Không bịa số cân bằng.** Nguồn nói: đừng tự đặt giá trị công thức hay số cân bằng khi chưa có người biết thể loại đó xem, vì người dùng không đánh giá được một con số thô. `[tham khảo: CCGS design-system:285]` Hệ quả tôi thêm: nên mỗi giá trị đề xuất kèm lý do và khoảng an toàn. `[suy luận]`
+1. **Không bịa số cân bằng.** Nguồn nói: đừng tự đặt giá trị công thức hay số cân bằng khi chưa có người biết thể loại đó xem, vì người dùng không đánh giá được một con số thô. `[tham khảo: CCGS design-system:285]` Hệ quả tôi thêm: mỗi giá trị đề xuất phải kèm lý do và khoảng an toàn. `[suy luận]`
 2. **Mọi giá trị chỉnh được phải lộ ra và đọc từ dữ liệu**, không viết cứng trong logic. `[tham khảo: CCGS team-combat:188]`
 3. **Mỗi công thức kèm bảng biến** (tên · kiểu · khoảng · lấy từ đâu) và **một ví dụ đã tính với số thật**. `[tham khảo: CCGS design-system:251-256]` Núm chỉnh đi kèm khoảng an toàn. `[tham khảo: CCGS design-system:343]`
 4. Cân bằng là nhóm C trong [playtest.md](playtest.md) §1 — máy đo được. Riêng câu "khó vừa chưa" là nhóm D, chỉ người chơi trả lời.
@@ -38,9 +38,11 @@ Phần lớn số của CCGS nằm trong ngoặc vuông ở template, nghĩa là
 
 Mỗi núm chỉnh ghi đủ bốn cột. Thiếu hai cột cuối thì đó không phải đòn bẩy, chỉ là một con số.
 
-| Núm | Giá trị | Dưới ngưỡng này hỏng vì | Trên ngưỡng này hỏng vì |
+| Khóa trong file số liệu | Khoảng an toàn | Dưới ngưỡng này hỏng vì | Trên ngưỡng này hỏng vì |
 |---|---|---|---|
 | | | | |
+
+Bảng không chép giá trị: giá trị chỉ nằm ở file số liệu. Dự án dùng `blueprint` thì bảng này đặt ở `design/gameplay.md`; không thì đặt đầu nhật ký tinh chỉnh.
 
 Ví dụ nguồn cho, **đều là số mẫu trong template** `[tham khảo: CCGS difficulty-curve:195-199]`:
 
@@ -50,7 +52,7 @@ Ví dụ nguồn cho, **đều là số mẫu trong template** `[tham khảo: CC
 | Giá của một lần thua | 30 giây đến 8 phút | phải tỷ lệ với tần suất chạm trán; thua thường xuyên thì hồi phục phải nhanh |
 | Đồng hồ ép tấn công | 1,2–3,0 giây | dưới 1,2 giây là dưới ngưỡng phản ứng của người; trên 3,0 giây thì thấy thụ động |
 
-Cách kiểm bằng máy: grep file hằng số (`SKILL.md` §4), đối chiếu với bảng đòn bẩy. Mỗi núm trong bảng phải có đúng một dòng trong file; không núm nào viết cứng ở chỗ khác. Núm có trong code mà không có trong bảng cũng là lỗi — nó là số không ai biết vì sao. `[suy luận]`
+Cách kiểm bằng máy: đối chiếu file số liệu (`SKILL.md` §4) với bảng đòn bẩy. Mỗi khóa trong bảng phải có đúng một dòng trong file số liệu và giá trị nằm trong khoảng an toàn; không núm nào viết cứng ở chỗ khác. Núm có trong file mà không có trong bảng cũng là lỗi — nó là số không ai biết vì sao. `[suy luận]`
 
 ## 2. Độ khó tính từ sức mạnh người chơi
 
@@ -123,6 +125,8 @@ Mỗi tài nguyên có **nguồn** (chỗ sinh ra) và **bể chứa** (chỗ ti
 | Tài nguyên | Nguồn (sinh bao nhiêu mỗi phút) | Bể chứa (tiêu bao nhiêu) | Tỷ lệ bể chứa / nguồn |
 |---|---|---|---|
 
+Tốc độ ở hai cột là số đo từ mô phỏng, không phải giá trị chỉnh được. Có `blueprint` thì bảng đặt ở `design/progression-save.md`.
+
 Tỷ lệ bể chứa trên nguồn khoảng **0,7–0,9**, với lý do của nguồn là "dư nhẹ để người chơi thấy mình giàu". `[tham khảo: CCGS economy-model:60, số mẫu trong template]` Nhận định dưới 0,7 thì tài nguyên dồn lại và mọi giá mất nghĩa, trên 1,0 thì người chơi luôn thiếu và bế tắc: `[suy luận]`.
 
 **Sáu kiểu hỏng nguồn đặt tên** `[tham khảo: CCGS design-holism:99-106]`:
@@ -162,6 +166,6 @@ Cách kiểm: một script chạy từng công thức ở biên và in `RESULT` 
 Cân bằng không có điểm hoàn hảo, nên phải có điều kiện dừng. Cả mục này là `[suy luận]`.
 
 - Ba lượt rà liên tiếp mà không tìm ra lỗi nào ở §3, §4, §6: dừng, chuyển sang cho người chơi thử.
-- Một núm đã đổi quá 5 lần mà số đo không ra khỏi vùng nhiễu 5%: núm đó không phải nguyên nhân. Dừng đổi nó, tìm chỗ khác.
+- Một núm đổi mãi mà số đo không ra khỏi vùng nhiễu 5%: núm đó không phải nguyên nhân. Áp luật dừng ba vòng ở `SKILL.md` §6, rồi tìm chỗ khác.
 - Số đo đã đạt nhưng người chơi vẫn nói khó hoặc nhàm: đó là nhóm D ([playtest.md](playtest.md) §1). Đừng đổi thêm số khi chưa hỏi được câu cụ thể "chỗ nào, lúc nào".
-- Mọi lần đổi ghi một dòng vào nhật ký tinh chỉnh ở `archetype-TEMPLATE.md` mục 3. Không có nhật ký thì lượt rà sau sẽ thử lại đúng những thứ đã thử.
+- Mọi lần đổi ghi một dòng vào nhật ký tinh chỉnh (`SKILL.md` §4). Không có nhật ký thì lượt rà sau sẽ thử lại đúng những thứ đã thử.

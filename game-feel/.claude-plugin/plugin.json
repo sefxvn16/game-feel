@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "game-feel",
+  "version": "0.1.2",
+  "description": "Quy cam giac choi thanh so truoc khi sua code (nhay, juice, do kho, hieu nang, am thanh) va kiem bang may: bot choi, kiem anh, ngan sach ms.",
+  "author": {
+    "name": "namdongplus"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sefxvn16/game-feel",
+  "repository": "https://github.com/sefxvn16/game-feel",
+  "keywords": [
+    "game-design",
+    "gameplay",
+    "tuning",
+    "playtest",
+    "performance"
+  ]
+}

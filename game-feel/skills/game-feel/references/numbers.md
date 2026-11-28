@@ -1,6 +1,6 @@
 # Số khởi điểm
 
-Bảng số để **bắt đầu**, không phải chuẩn. Mọi giá trị ở đây phải đo lại trên game thật rồi chốt vào file thể loại riêng (`archetype-TEMPLATE.md`).
+Bảng số để **bắt đầu**, không phải chuẩn. Mọi giá trị ở đây phải đo lại trên game thật rồi chốt vào file thể loại của dự án (khuôn: `archetype-TEMPLATE.md`).
 
 ## Mục lục
 1. Nhảy, điều khiển và camera
@@ -12,7 +12,6 @@ Bảng số để **bắt đầu**, không phải chuẩn. Mọi giá trị ở 
 7. Độ khó
 8. Đọc được trên màn nhỏ
 9. Khoảng trống chưa có nguồn
-10. Trạng thái đối chiếu
 
 ## Cách đọc nhãn
 
@@ -31,7 +30,7 @@ Viết tắt nguồn: **S** = `scenario-labs/skills` (thư mục `skills/`), **C
 
 ## 1. Nhảy, điều khiển và camera
 
-**Tính bằng tick nguyên, không bằng giây thực.** Timer kiểu số thực cho 0,1 s ra 5 tick thay vì 6, và người chơi thấy cứng. `[đã kiểm: S godot/scenario-godot-2d, Godot 4.7.2]`
+**Đếm cửa sổ bằng tick nguyên, không bằng giây thực.** Timer kiểu số thực cho 0,1 s chỉ ra 5 bước coyote thay vì 6, và người chơi thấy cứng. `[đã kiểm: S godot/scenario-godot-2d, Godot 4.7.2]`
 
 | Giá trị | Số | Nhãn |
 |---|---|---|
@@ -41,8 +40,8 @@ Viết tắt nguồn: **S** = `scenario-labs/skills` (thư mục `skills/`), **C
 | Nhảy lần hai (air jump) | vy −1060, vx ≤600 | như trên |
 | Hồi sinh sau khi chết | 0,8 s | như trên |
 | Chiều cao nhảy | 56 px = 3,5 tile, apex 0,35 s | `[đã kiểm: S godot/scenario-godot-2d, Godot 4.7.2 macOS — giá trị là chọn, tác dụng đo thật]` |
-| Coyote time | 0,1 s = **6 tick** | như trên |
-| Input buffer | 0,1 s = 5 tick | như trên |
+| Coyote time | 0,1 s, đo được **6 bước** trên không | như trên |
+| Input buffer | 0,1 s, đo được 5 bước trước khi chạm đất | như trên |
 | Coyote time (giá trị khác) | 0,15 s; buffer 0,2 s | `[tham khảo: Tarodev, qua S unity/scenario-unity-2d]` |
 | Sửa góc đầu (corner correction) | 4 px; đo được: cú chạm 3 px đổi từ 34 px thành 56 px | `[đã kiểm: S godot/scenario-godot-2d]` |
 | Jump cut (thả phím giữa cú nhảy) | nhân vy với 0,4 | `[đã kiểm: S godot/scenario-godot-2d — giá trị là chọn]` |
@@ -199,7 +198,7 @@ Một nguồn khác cho hai mức draw call: <2.000 trên PC, <500 trên điện
 
 **Quy tắc cứng:** âm thanh nào mang thông tin gameplay thì phải có tín hiệu thị giác, phụ đề hoặc haptic đi kèm; không trạng thái nào chỉ truyền bằng tiếng. `[tham khảo: C skills/team-audio/SKILL.md:145, 150]` Trong nguồn đây là lỗi chặn **bên trong quy trình của skill đó** (dừng lại cho tới khi người dùng xử lý hoặc chấp nhận rõ ràng khoảng trống), không phải chuẩn chung của ngành.
 
-**Game trên trình duyệt:** âm thanh bị chặn tới lần tương tác đầu. Xem `blueprint` `game.md` §6.
+**Game trên trình duyệt:** âm thanh bị chặn tới lần tương tác đầu. Chi tiết, nếu có skill `blueprint`: `game.md` §6.
 
 ## 7. Độ khó
 
@@ -236,8 +235,7 @@ Phương pháp đặt và rà cân bằng: [balance.md](balance.md). Mục này 
 | Số đối tượng cùng lúc (đám đông) | ≤70 | `[đã kiểm: S scenario-playable-ads archetype-crowd-runner.md:62]` |
 | Số đối tượng cùng lúc (bắn theo làn) | ~30 | `[tham khảo: khuyến nghị, archetype-lane-shooter.md:124-125]` |
 | Silhouette đọc được ở | 64–128 px | `[tham khảo: S zbrush/scenario-zbrush-stylized, nguồn chưa từng chạy ZBrush]` |
-| Tương phản chữ HUD trên mọi nền | 4,5:1 (WCAG AA) | `[tham khảo: số mẫu — C docs/templates/hud-design.md:190]` |
-| Tương phản phần tử giao diện không phải chữ | 3:1 | `[tham khảo: C agents/accessibility-specialist.md:68; trùng WCAG SC 1.4.11]` |
+| Tương phản chữ HUD và phần tử giao diện | theo §5, áp cho chữ HUD trên mọi nền | `[tham khảo: C docs/templates/hud-design.md:190; C agents/accessibility-specialist.md:68]` |
 
 **Chữ phải chừa chỗ dãn khi dịch.** Nguồn có **ba giá trị khác nhau ở ít nhất năm chỗ**: +30% (`C skills/team-narrative/SKILL.md:184`, cho tiếng Đức và Phần Lan) · +30–40% (`C agents/localization-lead.md:111`, `C docs/templates/guidance/ux-spec-guide.md:394`) · tối thiểu 40% (`C skills/ux-review/SKILL.md:174`, `C docs/templates/ux-spec.md:327`). Mức tối thiểu mà template đòi là **40%**. `[tham khảo]`
 
@@ -260,20 +258,5 @@ Các mục dưới đây **không có** trong nguồn đã tra. Đặt giá tr�
 | Số bản thu tối ưu cho mỗi loại tiếng | `[chưa có nguồn]` — chỉ có mức tối thiểu "từ 3 trở lên", xem §6 |
 | Số liệu cho game phát sóng / stream | `[chưa có nguồn]` — nằm ngoài phạm vi skill |
 | Số đo **hiệu năng** trên Windows | `[chưa có nguồn]` — nguồn tự ghi bộ test sống chỉ chạy trên macOS. Trên Windows chỉ có kiểm **chức năng**: xuất APK debug, xác minh APK, tạo project, chạy bộ kiểm, một phiên chụp cửa sổ (`S godot/scenario-godot-expert traps.md:72-76`, Godot 4.7.2, GitHub-hosted runner, 2026-10-13/14) |
-
-## 10. Trạng thái đối chiếu
-
-Hai lượt đối chiếu độc lập đã chạy trên file này (chỉ đọc, grep từng con số về `đường dẫn:dòng`). Kết quả đã áp vào các nhãn ở trên.
-
-**Lượt một** kiểm phần dẫn `scenario-*`: 10 lỗi nặng và 2 lỗi nhẹ, gồm 7 nhãn gắn quá mức, 1 sai đơn vị (hạt mỗi giây), 1 diễn giải ngược (chiều hệ số độ khó), 2 sai engine, 1 dòng không có nguồn.
-
-**Lượt hai** kiểm phần dẫn Claude-Code-Game-Studios và mục 9: không có nhãn gắn quá mức và không có số chép sai, nhưng có 2 lỗi dẫn sai file, 1 khẳng định sai sự kiện ("hai chỗ" thực ra là năm chỗ với ba giá trị), 1 thiếu điều kiện (ngưỡng soak khác nhau theo engine), và **4 mục của §9 thật ra có nguồn**: tick rate, lề vùng an toàn theo %, camera gameplay, tương phản HUD. Cả bốn đã chuyển ra khỏi §9.
-
-**Vẫn chưa đối chiếu, không được coi là đúng:**
-
-- 44 pt của Apple và 48 dp của Android: mới tra qua kết quả tìm kiếm, chưa đọc được trang gốc.
-- Các cách diễn đạt khác của từng mục §9 (lượt hai grep rộng nhưng không toàn diện); hai mục kiểm ít nhất là số bản thu và dữ liệu stream.
-- Thư mục `studio-tests/` của Claude-Code-Game-Studios.
-- Tiểu sử nguồn "Newman" ngoài một dòng trong `expert-notes.md`.
 
 Nguồn đầy đủ và mức tin cậy từng repo: [../SOURCES.md](../SOURCES.md).

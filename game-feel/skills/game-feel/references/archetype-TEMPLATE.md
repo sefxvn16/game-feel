@@ -1,6 +1,6 @@
 # Khuôn file thể loại
 
-Copy file này thành `references/archetype-<thể loại>.md` **sau khi** đã làm xong một game thuộc thể loại đó và đã đo được số.
+Copy file này thành `design/evidence/archetype-<thể loại>.md` trong dự án **sau khi** đã làm xong một game thuộc thể loại đó và đã đo được số.
 
 Quy tắc điền:
 
@@ -39,17 +39,13 @@ Các cách kết thúc: <đạt mục tiêu / hết giờ / bỏ cuộc / thua>
 
 ## 3. Tuning
 
-Bảng hằng số đã chốt. Mỗi dòng là một giá trị trong file hằng số (`SKILL.md` §4).
+Bản chụp hằng số lúc chốt, để dùng lại cho game sau. Nguồn sự thật vẫn là file số liệu (`SKILL.md` §4).
 
-| Tên | Giá trị | Dưới ngưỡng này thì hỏng vì | Trên ngưỡng này thì hỏng vì |
+| Khóa | Giá trị lúc chốt | Dưới ngưỡng này thì hỏng vì | Trên ngưỡng này thì hỏng vì |
 |---|---|---|---|
 | | | | |
 
-Nhật ký tinh chỉnh (giữ lại, đừng xóa):
-
-| Ngày | Giá trị | Cũ → Mới | Lý do | Kết quả đo |
-|---|---|---|---|---|
-| | | | | |
+Nhật ký tinh chỉnh: `design/evidence/tuning-log.md` (`SKILL.md` §4).
 
 ## 4. QA bot
 

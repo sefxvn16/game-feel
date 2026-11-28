@@ -1,6 +1,6 @@
 # Nguồn tham khảo của game-feel
 
-> File dành cho người đọc. Skill `game-feel` không tham chiếu file này nên AI không nạp nó khi chạy.
+> File dành cho người đọc. Skill `game-feel` có link tới file này nhưng không yêu cầu nạp nó khi chạy.
 > Ngày tra cứu: 2026-11-21.
 
 ## 1. Mã nguồn tham khảo (giấy phép)
@@ -66,7 +66,7 @@ Nhiều số khác trong hai repo được chính tác giả đánh dấu `[adde
 | Âm mang thông tin thì phải có tín hiệu thị giác hoặc haptic | Claude-Code-Game-Studios team-audio | `numbers.md` §6 |
 | Ngân sách HUD và hạng ưu tiên phần tử | Claude-Code-Game-Studios ux-review | `numbers.md` §8 |
 | Độ khó tính từ sức mạnh người chơi, quét hệ số, lề 15% | scenario-playable-ads | `numbers.md` §7 |
-| Lệch đường cong độ khó; ngân sách chú ý; chiến lược thống trị | Claude-Code-Game-Studios review-all-gdds | `numbers.md` §7 |
+| Lệch đường cong độ khó; ngân sách chú ý; chiến lược thống trị | Claude-Code-Game-Studios review-all-gdds | `balance.md` §3–§4 |
 | Ngưỡng test chập chờn 25% / 5–25% / 1–5%, tối thiểu 3 lần chạy | Claude-Code-Game-Studios test-flakiness | `playtest.md` §5 |
 
 ## 6. Ý đã xem và không lấy
@@ -101,13 +101,19 @@ Hai lượt chỉ đọc đã grep từng con số về `đường dẫn:dòng` 
 
 Tất cả đã sửa. Phân bố nhãn sau khi sửa: `numbers.md` 38 `[đã kiểm]` · 55 `[tham khảo]` · 4 `[suy luận]` · 8 `[chưa có nguồn]`; `balance.md` 2 `[đã kiểm]` · 18 `[tham khảo]` · 12 `[suy luận]`. Tỷ lệ `[suy luận]` cao ở `balance.md` là đúng bản chất: phần lớn file đó là phương pháp, không phải số của nguồn.
 
-Phần chưa đối chiếu được ghi ở `references/numbers.md` §10.
+Vẫn chưa đối chiếu, không được coi là đúng:
+
+- 44 pt của Apple và 48 dp của Android: mới tra qua kết quả tìm kiếm, chưa đọc được trang gốc.
+- Các cách diễn đạt khác của từng mục `numbers.md` §9 (lượt hai grep rộng nhưng không toàn diện); hai mục kiểm ít nhất là số bản thu và dữ liệu stream.
+- Thư mục `studio-tests/` của Claude-Code-Game-Studios.
+- Tiểu sử nguồn "Newman" ngoài một dòng trong `expert-notes.md`.
+- Coyote 6 bước và buffer 5 bước: đối chiếu ngày 2026-11-28 qua một trang sao lại SKILL.md của `scenario-godot-2d`, chưa đọc repo gốc.
 
 ## 8. Ranh giới với skill đã có
 
 | Skill | Giữ phần nào |
 |---|---|
 | `blueprint` | cái gì phải có, khi nào là xong: màn hình và luồng bắt buộc, giai đoạn, cổng, `features.json`, phần game trình duyệt, quyết định save, checklist phát hành |
-| `ui-design-principles` | bố cục, phân cấp, tỷ lệ, khoảng trống, thẩm mỹ |
+| skill về UI (nếu có) | bố cục, phân cấp, tỷ lệ, khoảng trống, thẩm mỹ |
 | `plan-tracker` | `PLAN.md`, tiêu chí xong, PASS/FAIL |
 | `game-feel` | cảm giác chơi quy thành số, và cách kiểm bằng máy |

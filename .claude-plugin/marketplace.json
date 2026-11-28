@@ -1,0 +1,12 @@
+{
+  "name": "gamefeel",
+  "owner": { "name": "namdongplus" },
+  "description": "Local marketplace for the owner's game-feel skill plugin",
+  "plugins": [
+    {
+      "name": "game-feel",
+      "source": "./game-feel",
+      "description": "Quy cam giac choi thanh so truoc khi sua code (nhay, juice, do kho, hieu nang, am thanh) va kiem bang may: bot choi, kiem anh, ngan sach ms."
+    }
+  ]
+}

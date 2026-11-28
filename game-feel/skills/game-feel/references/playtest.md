@@ -42,7 +42,7 @@ Hai bot, **cùng đọc file hằng số** ở `SKILL.md` §4. Bot đọc bản 
 - Vòng lặp bước cố định 1/60 s, `dt` chặn trên 0,05, RNG có seed cố định. Cùng seed phải cho cùng kết quả, kể cả khi chạy nhanh. `[đã kiểm: scenario-playable-ads runtime.js]`
 - Khi màn chơi có đường đi, viết thêm một script chạy thử đường đi (không mở game) đọc đúng file hằng số đó. Nó bắt bệ không với tới trước khi dựng gì.
 
-**Điều kiện pass/fail cho "game không tự chơi và không chết đơ"** `[đã kiểm: scenario-playable-ads qa-checks.md]`:
+**Điều kiện pass/fail cho "game không tự chơi và không chết đơ"**, chỉ áp cho quảng cáo chơi được và bản demo tự chạy; game có menu và pause không dùng hai ngưỡng 15 s và 2,5 s `[đã kiểm: scenario-playable-ads qa-checks.md]`:
 
 - Không chạm gì: màn hình vẫn đổi ≥3% điểm ảnh trong 1,5 s (game còn sống), nhưng **không tự chơi thay người**.
 - Không chạm gì: ra màn kết thúc trong ≤15 s.
@@ -82,7 +82,7 @@ Ghép nhiều khung thành một tấm rồi **mở ra xem**. Chưa mở thì ch
 - Tạm dừng game lúc chụp, nếu không khung bị nhòe.
 - Mỗi bản dựng, bước này tìm ra 5–6 lỗi mà danh sách kiểm máy không thấy. `[đã kiểm: scenario-playable-ads]`
 
-**Bằng chứng có thể cũ hơn code.** Lúc chụp ảnh, băm các file đã đổi vào một file dấu (`stamp.txt`). Lần sau so lại: `CHANGED` / `GONE` / `NO RECEIPT` nghĩa là ảnh có thể đã lỗi thời. Báo cáo điều đó, đừng âm thầm dùng lại ảnh cũ. `[tham khảo: Claude-Code-Game-Studios dev-story:240]`
+**Bằng chứng có thể cũ hơn code.** Lúc chụp ảnh, băm các file đã đổi vào một file dấu (`stamp.txt`; dự án dùng `blueprint` thì đặt ở `design/evidence/`). Lần sau so lại: `CHANGED` / `GONE` / `NO RECEIPT` nghĩa là ảnh có thể đã lỗi thời. Báo cáo điều đó, đừng âm thầm dùng lại ảnh cũ. `[tham khảo: Claude-Code-Game-Studios dev-story:240]`
 
 ## 5. Test phải thấy đỏ
 
@@ -117,7 +117,7 @@ Giao thức:
 
 **Từ 3 người trở lên cùng vướng một chỗ thì luật chỗ đó hỏng**, không phải người chơi dở. Dưới 3 người thì chưa đủ để kết luận.
 
-Cổng beta của `blueprint` đòi ≥3 buổi chơi thử có ghi chép và "không chỗ nào quá nửa số người chơi bị kẹt mà không biết vì sao". Giao thức trên là cách lấy số đó.
+Nếu dự án dùng `blueprint`: cổng beta của nó đòi ≥3 buổi chơi thử có ghi chép và "không chỗ nào quá nửa số người chơi bị kẹt mà không biết vì sao". Giao thức trên là cách lấy số đó.
 
 ## 7. Tự chơi thử khi làm một mình
 
@@ -131,7 +131,7 @@ Cổng beta của `blueprint` đòi ≥3 buổi chơi thử có ghi chép và "k
 
 ## 8. Mẫu báo cáo
 
-Mỗi lần kiểm, báo cáo đúng khuôn này:
+Mỗi lần kiểm, báo cáo đúng khuôn này. Nhóm ở §1 quyết định mục: A và C vào Verified, B vào Observed, D vào Deferred; điều suy ra mà chưa chạy vào Assumed.
 
 ```
 ## Đã đổi
