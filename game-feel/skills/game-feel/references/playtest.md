@@ -82,8 +82,6 @@ Ghép nhiều khung thành một tấm rồi **mở ra xem**. Chưa mở thì ch
 - Tạm dừng game lúc chụp, nếu không khung bị nhòe.
 - Mỗi bản dựng, bước này tìm ra 5–6 lỗi mà danh sách kiểm máy không thấy. `[đã kiểm: scenario-playable-ads]`
 
-**Bằng chứng có thể cũ hơn code.** Lúc chụp ảnh, băm các file đã đổi vào một file dấu (`stamp.txt`; dự án dùng `blueprint` thì đặt ở `design/evidence/`). Lần sau so lại: `CHANGED` / `GONE` / `NO RECEIPT` nghĩa là ảnh có thể đã lỗi thời. Báo cáo điều đó, đừng âm thầm dùng lại ảnh cũ. `[tham khảo: Claude-Code-Game-Studios dev-story:240]`
-
 ## 5. Test phải thấy đỏ
 
 Test chưa bao giờ đỏ là test không kiểm gì.
@@ -158,11 +156,8 @@ Mỗi lần kiểm, báo cáo đúng khuôn này. Nhóm ở §1 quyết định 
 
 Quy tắc chấm `[tham khảo: Claude-Code-Game-Studios team-qa, story-done]`:
 
-- `NOT ASSESSED` xếp **trên** `PASS` và **dưới** `FAIL`. Thiếu dữ liệu không bao giờ mặc định thành cho qua.
-- Không có đầu vào thì kết quả là `NOT ASSESSED`, không phải đạt. Chạy audit trên dự án trống rồi báo "0 lỗi" là xanh giả.
-- Người dùng nói "có" cho một tiêu chí nhóm B mà không có ảnh còn trên đĩa thì đó là lời khẳng định, không phải quan sát.
+- Thiếu dữ liệu thì ghi `NOT ASSESSED`, không bao giờ mặc định thành cho qua (`SKILL.md` §5.6).
 - Mô tả một phép kiểm không phải là bằng chứng đã kiểm.
-- Kết quả người thử chưa đưa thì **không điền hộ**.
 - Lý do `N/A` phải nói vì sao không có gì quan sát được. "Đây là việc logic" không được chấp nhận.
 
 ## 9. Cái không được tự động hóa

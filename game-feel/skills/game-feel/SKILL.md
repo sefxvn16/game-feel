@@ -8,7 +8,7 @@ license: MIT
 
 Skill này quyết định **chơi có đúng cảm giác không** và **làm sao biết được**. Skill không quyết định game có những màn nào, cũng không quyết định bố cục hay thẩm mỹ giao diện. Skill có giữ số đo đọc-được (cỡ tối thiểu, tương phản, vùng chạm) nhưng không xếp bố cục.
 
-Ranh giới với skill khác, nếu có: `blueprint` đặt cổng giai đoạn ("người mới hiểu cần làm gì trong 2 phút đầu", "≥3 buổi chơi thử", "không chỗ nào quá nửa người chơi bị kẹt") và nơi đặt file trong dự án; skill này cho cách vượt những cổng đó bằng số đo. Bố cục và thẩm mỹ thuộc skill về UI. `plan-tracker` lo `PLAN.md`.
+Ranh giới với skill khác, nếu có: `blueprint` đặt cổng giai đoạn ("người mới hiểu cần làm gì trong 2 phút đầu", "≥3 buổi chơi thử", "không chỗ nào quá nửa người chơi bị kẹt") cùng settings và accessibility; skill này cho cách vượt những cổng đó bằng số đo. Bố cục và thẩm mỹ thuộc skill về UI. `plan-tracker` lo `PLAN.md`.
 
 File tham chiếu (đọc file nào khi cần, đọc trọn file đó):
 - [references/numbers.md](references/numbers.md): bảng số khởi điểm theo 8 nhóm, mỗi dòng có nhãn nguồn.
@@ -70,7 +70,7 @@ Nếu người dùng chọn môi trường khác với bảng này, nói một l
 
 ## 4. Một nguồn sự thật cho hằng số
 
-Mỗi số gameplay nằm ở **đúng một chỗ**, trong file số liệu. Mặc định là một file `data/tuning.json`; dự án dùng `blueprint` thì theo `common.md` R6 (cùng mặc định, tách theo lĩnh vực khi file quá dài):
+Mỗi số gameplay nằm ở **đúng một chỗ**, trong file số liệu. Mặc định là `<thư mục mã nguồn>/data/tuning.json`, nằm trong mã nguồn vì game đọc nó lúc chạy; dự án đã quy định chỗ đặt dữ liệu thì theo dự án:
 
 - vật lý và tốc độ, thời gian hồi, sát thương, tỷ lệ spawn, kích thước ô, giá;
 - bố cục màn chơi và đường đi mẫu, nếu màn có đường đi;
@@ -80,7 +80,7 @@ Game, bot chơi và mọi script kiểm **đọc từ file đó**, không có b�
 
 Khi màn chơi có đường đi, viết một script chạy thử đường đi đọc đúng file hằng số đó, chạy trước khi mở game. Nó bắt được bệ không với tới và khoảng nhảy quá xa mà không cần dựng gì.
 
-Mỗi lần đổi một giá trị trong file này, ghi một dòng vào nhật ký tinh chỉnh `design/evidence/tuning-log.md` (dự án không có `design/` thì đặt cạnh file số liệu): ngày · khóa · giá trị cũ → mới · lý do · kết quả đo.
+Mỗi lần đổi một giá trị trong file này, ghi một dòng vào nhật ký tinh chỉnh, mặc định `refs/evidence/tuning-log.md` (ngoài mã nguồn, vì game không đọc nó; dự án có quy định thì theo dự án): ngày · khóa · giá trị cũ → mới · lý do · kết quả đo.
 
 ## 5. Giao thức xác minh
 
@@ -103,7 +103,7 @@ Sáu điểm, áp theo thứ tự. Bỏ điểm nào thì nói rõ là đã bỏ
 
 ## Khi đã đo được trên game thật
 
-Chốt lại thành một file thể loại theo [references/archetype-TEMPLATE.md](references/archetype-TEMPLATE.md), ghi thành `design/evidence/archetype-<thể loại>.md` trong dự án, không ghi vào thư mục skill. Chỉ điền số đã thật sự đo trên game của người dùng, kèm điều kiện đo (thiết bị, bản engine, ngày). Số chưa đo thì để trống, không chép từ `numbers.md` sang.
+Chốt lại thành một file thể loại theo [references/archetype-TEMPLATE.md](references/archetype-TEMPLATE.md), ghi thành `refs/evidence/archetype-<thể loại>.md` trong dự án (mặc định), không ghi vào thư mục skill. Chỉ điền số đã thật sự đo trên game của người dùng, kèm điều kiện đo (thiết bị, bản engine, ngày). Số chưa đo thì để trống, không chép từ `numbers.md` sang.
 
 Mục **Mistakes seen** trong khuôn đó là chỗ ghi lỗi thật đã gặp và cách sửa. Ghi mỗi lần gặp, một dòng.
 

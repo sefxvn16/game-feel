@@ -1,6 +1,6 @@
 # Khuôn file thể loại
 
-Copy file này thành `design/evidence/archetype-<thể loại>.md` trong dự án **sau khi** đã làm xong một game thuộc thể loại đó và đã đo được số.
+Copy file này thành `refs/evidence/archetype-<thể loại>.md` (mặc định) trong dự án **sau khi** đã làm xong một game thuộc thể loại đó và đã đo được số.
 
 Quy tắc điền:
 
@@ -45,7 +45,7 @@ Bản chụp hằng số lúc chốt, để dùng lại cho game sau. Nguồn s�
 |---|---|---|---|
 | | | | |
 
-Nhật ký tinh chỉnh: `design/evidence/tuning-log.md` (`SKILL.md` §4).
+Nhật ký tinh chỉnh: xem `SKILL.md` §4.
 
 ## 4. QA bot
 
